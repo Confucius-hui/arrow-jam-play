@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Arrow Jam · 箭了个车</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Cpath d='M18 32h26m-10-11 11 11-11 11' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <script charset="UTF-8" id="LA_COLLECT" referrerpolicy="no-referrer" src="https://sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>
+      try {
+        if (window.LA && typeof window.LA.init === 'function') {
+          window.LA.init({
+            id: '3S43oAIigzPqQmcq',
+            ck: '3S43oAIigzPqQmcq',
+            autoTrack: true,
+            hashMode: true,
+          });
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-fMB2aR1j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSMYndTE.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Header -->
+      <header class="hud-top">
+        <div class="hud-left">
+          <button id="btn-levels" class="pill-btn" title="打开关卡预览表">
+            <span id="level-label">第 1 关 ▾</span>
+          </button>
+          <span id="difficulty-badge" class="badge">轻松热身</span>
+        </div>
+        <div class="hud-right">
+          <button id="btn-gallery" class="icon-btn" title="关卡预览表" aria-label="关卡预览表">🗺️</button>
+          <button id="btn-sound" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
+          <button id="btn-restart" class="icon-btn" title="重玩本关" aria-label="重玩本关">↻</button>
+          <button id="btn-stats" class="icon-btn" title="公测数据看板" aria-label="公测数据看板">📊</button>
+        </div>
+      </header>
+
+      <!-- Progress / Combo Banner -->
+      <div class="sub-bar">
+        <span id="remaining-label">剩余滑块: 0</span>
+        <span class="sub-right">
+          <span id="combo-label" class="combo-pill hidden">COMBO x1</span>
+          <button id="btn-colorblind" class="cb-toggle" title="色盲高对比配色">
+            👁️ 色盲
+          </button>
+          <span class="ver-tag">v0.7</span>
+        </span>
+      </div>
+
+      <!-- Main Game Canvas -->
+      <main class="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+      </main>
+
+      <!-- Bottom Prop Toolbar -->
+      <footer class="prop-bar">
+        <button class="prop-btn" id="prop-undo" data-prop="undo">
+          <span class="prop-icon">↩️</span>
+          <span class="prop-name">撤回</span>
+          <span class="prop-tag" id="tag-undo">免费 1</span>
+        </button>
+        <button class="prop-btn" id="prop-slot" data-prop="extra_slot">
+          <span class="prop-icon">➕</span>
+          <span class="prop-name">+1 槽位</span>
+          <span class="prop-tag ad-tag" id="tag-slot">5→6</span>
+        </button>
+        <button class="prop-btn" id="prop-hint" data-prop="hint">
+          <span class="prop-icon">💡</span>
+          <span class="prop-name">AI 提示</span>
+          <span class="prop-tag ad-tag" id="tag-hint">激励</span>
+        </button>
+        <button class="prop-btn" id="prop-shuffle" data-prop="shuffle">
+          <span class="prop-icon">🔀</span>
+          <span class="prop-name">重排颜色</span>
+          <span class="prop-tag ad-tag" id="tag-shuffle">激励</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+  </body>
+</html>
